@@ -98,6 +98,50 @@ const localBusinessSchema = {
   gtag('config', 'G-EE3C9ZK54W');
  </script>
 
+ <!-- Meta domain verification (Limber Co business portfolio) -->
+ <meta name="facebook-domain-verification" content="xp9le6f017jntubvncdg7841lurqll" />
+
+ <!-- Meta Pixel: Limber Co dataset 295501462714522 -->
+ <script is:inline>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '295501462714522');
+  fbq('track', 'PageView');
+ </script>
+ <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=295501462714522&ev=PageView&noscript=1" /></noscript>
+
+ <!--
+  Checkout-click tracking: any link to a Momence offer (momence.com/m/<id>)
+  fires InitiateCheckout (Meta) and begin_checkout (GA4). One listener covers
+  every page, so new offer buttons are tracked automatically.
+ -->
+ <script is:inline>
+  document.addEventListener('click', function (e) {
+   var a = e.target && e.target.closest ? e.target.closest('a[href*="momence.com/m/"]') : null;
+   if (!a) return;
+   var m = a.href.match(/momence\.com\/m\/(\d+)/);
+   var offerId = m ? m[1] : 'unknown';
+   var isGift = /[?&]g=gift/.test(a.href);
+   var label = (a.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 80);
+   try {
+    if (window.fbq) fbq('track', 'InitiateCheckout', {
+     content_ids: [offerId], content_type: 'product',
+     content_name: label || location.pathname, content_category: isGift ? 'gift' : 'offer'
+    });
+   } catch (err) {}
+   try {
+    if (window.gtag) gtag('event', 'begin_checkout', {
+     currency: 'AUD',
+     items: [{ item_id: offerId, item_name: label || location.pathname, item_category: isGift ? 'gift' : 'offer' }],
+     page_path: location.pathname
+    });
+   } catch (err) {}
+  }, true);
+ </script>
+
  <!-- Favicon + manifest -->
  <link rel="icon" type="image/png" href="/images/favicon.png" />
  <link rel="apple-touch-icon" href="/images/favicon.png" />
