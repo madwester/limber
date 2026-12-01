@@ -78,7 +78,7 @@ const giftClasses = [
 const faqs = [
   {
     q: 'When and where do I collect?',
-    a: `Bundles are ready to collect from the studio in Thirroul from ${collectFrom}. Grab yours before or after class, or pop in during studio hours.`,
+    a: `Bundles are ready to collect from the studio in Thirroul from ${collectFrom}. They come already gift wrapped, so they're ready to go under the tree. Grab yours before or after class, or pop in during studio hours.`,
   },
   {
     q: 'Can I gift the Feel Good Bundle?',
@@ -120,7 +120,7 @@ const faqs = [
 
   <!-- ── HERO ── -->
   <PricingHero
-    body={`Two Christmas bundles, put together by us, plus classes to gift. Bundles are over 10% off full value, limited stock, and ready to collect from the studio from ${collectFrom}.`}
+    body={`Two Christmas bundles, put together by us, plus classes to gift. Bundles come gift wrapped, are over 10% off full value, limited stock, and ready to collect from the studio from ${collectFrom}.`}
     buttons={[{ label: 'Shop the bundles', href: '#bundles' }]}
     image={bundles[0].image}
     imageAlt={bundles[0].alt}
@@ -155,7 +155,7 @@ const faqs = [
           <p class="mb-1">
             <span class="font-sans text-5xl text-limber-green">$</span><span class="font-sans text-5xl font-bold text-limber-green">{b.price}</span>
           </p>
-          <p class="font-sans text-sm text-limber-brown/70 leading-snug mb-5">Over 10% off full value · limited stock</p>
+          <p class="font-sans text-sm text-limber-brown/70 leading-snug mb-5">Gift wrapped · over 10% off full value · limited stock</p>
           <div class="border-t border-limber-brown/10 mb-5"></div>
           <p class="font-sans text-sm text-limber-brown/70 mb-4">{b.blurb}</p>
           <ul class="space-y-2 mb-6 flex-1">
@@ -164,6 +164,9 @@ const faqs = [
                 <span class="text-limber-brown/40 flex-shrink-0">—</span> {item}
               </li>
             ))}
+            <li class="font-sans text-sm text-limber-brown/60 flex gap-2">
+              <span class="text-limber-brown/40 flex-shrink-0">—</span> already gift wrapped
+            </li>
             <li class="font-sans text-sm text-limber-brown/60 flex gap-2">
               <span class="text-limber-brown/40 flex-shrink-0">—</span> collect from the studio from {collectFrom}
             </li>
