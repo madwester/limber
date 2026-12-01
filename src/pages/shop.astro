@@ -1,0 +1,182 @@
+---
+// /shop — Limber shop, currently featuring the Christmas gift bundles (Dec 2026)
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PricingHero from '../components/PricingHero.astro';
+
+const collectFrom = '7 December';
+
+const bundles = [
+  {
+    id: 'feel-good-bundle',
+    label: 'Feels good',
+    name: 'Feel Good Bundle',
+    price: 230,
+    blurb: 'Five classes and everything they need to turn up and move. The gift that gets them in the door.',
+    includes: [
+      '5-class pack of group classes at Limber',
+      'Move Active sweat towel',
+      'SISUU magnesium spray',
+      'White Limber socks',
+    ],
+    note: "Buying for someone else? Add their name in the notes at checkout and we'll set the class pack up in their name when they collect.",
+    image: 'https://images.momence.com/h/46474/product-image/6ec37952-e303-45a5-bb67-ec4eb3933b0d.jpg',
+    alt: 'Feel Good Bundle: Move Active sweat towel, SISUU magnesium spray and Limber socks',
+    href: 'https://momence.com/Limber-Co/product/Feel-good-bundle-/623011',
+  },
+  {
+    id: 'does-good-recovery-bundle',
+    label: 'Does good',
+    name: 'Does Good Recovery Bundle',
+    price: 75,
+    blurb: 'For the tight hips, the sore calves and the post-class glow. The perfect Secret Santa or stocking filler.',
+    includes: [
+      'Move Active cork massage ball',
+      'SISUU tonic',
+      'SISUU magnesium spray',
+    ],
+    note: null,
+    image: 'https://images.momence.com/h/46474/product-image/6e88c371-aeba-436b-be36-0d0bc37ff215.jpg',
+    alt: 'Does Good Recovery Bundle: Move Active cork massage ball, SISUU tonic and magnesium spray',
+    href: 'https://momence.com/Limber-Co/product/Does-good-recovery-bundle/623012',
+  },
+];
+
+const faqs = [
+  {
+    q: 'When and where do I collect?',
+    a: `Bundles are ready to collect from the studio in Thirroul from ${collectFrom}. Grab yours before or after class, or pop in during studio hours.`,
+  },
+  {
+    q: 'Can I gift the Feel Good Bundle?',
+    a: "Absolutely. Add the person's name in the notes when you check out and we'll set the 5-class pack up in their name when they collect.",
+  },
+  {
+    q: 'Is stock limited?',
+    a: "Yes. We've made a small batch of each, and once they're gone, they're gone.",
+  },
+  {
+    q: 'Would a gift card be easier?',
+    a: "If you're not sure what they'd love, a class pack or gift card lets them choose. You'll find them on our packs and gift cards page.",
+  },
+];
+---
+
+<BaseLayout
+  title="Shop"
+  description="The Limber shop. Christmas gift bundles: a 5-class pack with Move Active and SISUU goodies, or a recovery bundle for stockings and Secret Santa. Collect from the studio in Thirroul."
+  schema={{
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Limber Christmas Bundles',
+    itemListElement: bundles.map((b, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'Offer',
+        name: b.name,
+        description: b.includes.join(', '),
+        price: String(b.price),
+        priceCurrency: 'AUD',
+        url: b.href,
+        seller: { '@type': 'Organization', name: 'Limber', url: 'https://limberco.com.au' },
+      },
+    })),
+  }}
+>
+
+  <!-- ── HERO ── -->
+  <PricingHero
+    body={`Two Christmas bundles, put together by us. Over 10% off full value, limited stock, and ready to collect from the studio from ${collectFrom}.`}
+    buttons={[{ label: 'Shop the bundles', href: '#bundles' }]}
+    image={bundles[0].image}
+    imageAlt={bundles[0].alt}
+    imagePosition="object-center"
+    imageSticker="/images/stickers/sticker-1.svg"
+    imageStickerColor="var(--color-limber-bright)"
+  >
+    <h1 class="mb-0">
+      <span class="flex items-baseline gap-[0.2em] leading-none -mb-1">
+        <span class="font-headline uppercase text-5xl md:text-6xl lg:text-7xl text-limber-vibe">THE SHOP</span>
+      </span>
+      <span class="flex items-baseline gap-[0.2em] leading-none">
+        <span class="font-display italic font-medium text-5xl md:text-6xl lg:text-7xl text-limber-cream">Christmas edit</span>
+      </span>
+    </h1>
+  </PricingHero>
+
+  <!-- BUNDLES -->
+  <section id="bundles" class="bg-limber-green py-20 lg:py-28 border-b-2 border-limber-vibe px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+      {bundles.map((b) => (
+        <div class="rounded-2xl border-2 border-limber-brown p-7 bg-limber-cream flex flex-col" id={b.id}>
+          <img
+            src={b.image}
+            alt={b.alt}
+            loading="lazy"
+            class="w-full h-72 object-cover object-center rounded-2xl mb-6"
+          />
+          <p class="font-display italic text-lg text-limber-brown/40 mb-3">{b.label}</p>
+          <p class="font-headline text-2xl text-limber-green mb-4">{b.name}</p>
+          <div class="border-t border-limber-brown/10 mb-5"></div>
+          <p class="mb-1">
+            <span class="font-sans text-5xl text-limber-green">$</span><span class="font-sans text-5xl font-bold text-limber-green">{b.price}</span>
+          </p>
+          <p class="font-sans text-sm text-limber-brown/70 leading-snug mb-5">Over 10% off full value · limited stock</p>
+          <div class="border-t border-limber-brown/10 mb-5"></div>
+          <p class="font-sans text-sm text-limber-brown/70 mb-4">{b.blurb}</p>
+          <ul class="space-y-2 mb-6 flex-1">
+            {b.includes.map((item) => (
+              <li class="font-sans text-sm text-limber-brown/60 flex gap-2">
+                <span class="text-limber-brown/40 flex-shrink-0">—</span> {item}
+              </li>
+            ))}
+            <li class="font-sans text-sm text-limber-brown/60 flex gap-2">
+              <span class="text-limber-brown/40 flex-shrink-0">—</span> collect from the studio from {collectFrom}
+            </li>
+          </ul>
+          {b.note && <p class="font-sans text-sm text-limber-brown/70 leading-snug mb-6">{b.note}</p>}
+          <a
+            href={b.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block w-full text-center px-6 py-3.5 font-headline text-sm text-limber-brown bg-limber-bright hover:bg-limber-vibe border-2 border-limber-bright rounded-full transition-colors"
+          >
+            <span class="relative top-[2px]">Buy now · ${b.price}</span>
+          </a>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="bg-limber-brown py-20 lg:py-28 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="mb-12">
+        <span class="block font-headline uppercase text-4xl md:text-5xl text-limber-vibe leading-none">The</span>
+        <span class="block font-display italic font-medium text-4xl md:text-5xl text-limber-cream leading-none">Need-to-knows</span>
+      </h2>
+      <div class="space-y-8">
+        {faqs.map((f) => (
+          <div>
+            <p class="font-headline uppercase text-sm text-limber-vibe mb-2">{f.q}</p>
+            <p class="font-sans leading-relaxed text-limber-cream/80">{f.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-limber-cream py-12 lg:py-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="mb-4">
+        <span class="block font-headline uppercase text-3xl md:text-4xl text-limber-green leading-none">Not sure</span>
+        <span class="block font-display italic font-medium text-3xl md:text-4xl text-limber-brown leading-none">What they'd love?</span>
+      </h2>
+      <p class="font-sans leading-relaxed text-limber-brown/80 mb-8">Let them choose with a class pack or gift card.</p>
+      <a href="/pricing/packs-and-gift-cards" class="inline-block text-center px-6 py-3.5 font-headline text-sm text-limber-brown border-2 border-limber-brown hover:bg-limber-brown hover:text-limber-cream rounded-full transition-colors">
+        <span class="relative top-[2px]">Packs &amp; gift cards</span>
+      </a>
+    </div>
+  </section>
+</BaseLayout>
