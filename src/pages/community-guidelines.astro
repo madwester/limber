@@ -34,26 +34,21 @@ const culture = [
 
   <!-- ── HERO ── -->
   <PricingHero
-    body="No one is in trouble. These are simply the things that help everyone feel good here, and help us protect the space we've all built together. We trust you and appreciate you more than you know."
-    buttons={[{ label: 'Book a class', href: '/book-now' }]}
+    body="Limber is a space to switch off, move and feel good. Keeping it that way is on all of us. These are our non-negotiables."
+    buttons={[{ label: 'See the house rules', href: '#house-rules' }]}
     image="/images/limber_in_studio_2025.webp"
     imageAlt="Limber studio"
     imagePosition="object-center"
   >
 <h1 class="flex items-baseline gap-[0.2em] leading-none mb-0">
       <span class="font-headline uppercase text-4xl md:text-5xl lg:text-6xl text-limber-vibe">our</span>
-      <span class="font-display italic font-medium text-5xl md:text-6xl lg:text-7xl text-limber-cream">House rules</span>
+      <span class="font-display italic font-medium text-5xl md:text-6xl lg:text-7xl text-limber-cream">Culture</span>
     </h1>
   </PricingHero>
 
   <!-- ── OUR CULTURE ── -->
   <section id="our-culture" class="bg-limber-brown py-20 lg:py-28 border-b-2 border-limber-vibe">
     <div class="px-4 sm:px-6 lg:px-8">
-      <h2 class="mb-4">
-        <span class="block font-headline uppercase text-4xl md:text-5xl text-limber-vibe leading-none">Our</span>
-        <span class="block font-display italic font-medium text-4xl md:text-5xl text-limber-cream leading-none">Culture</span>
-      </h2>
-      <p class="mb-12 max-w-xl font-sans leading-relaxed text-limber-cream/80">Limber is a space to switch off, move and feel good. Keeping it that way is on all of us. These are the non-negotiables.</p>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {culture.map((c) => (
           <div class="bg-limber-cream rounded-2xl p-6 border-2 border-limber-vibe">
@@ -70,8 +65,13 @@ const culture = [
   </section>
 
   <!-- ── CONTENT ── -->
-  <section class="bg-limber-green py-20 lg:py-28">
+  <section id="house-rules" class="bg-limber-green py-20 lg:py-28">
     <div class="px-4 sm:px-6 lg:px-8">
+      <h2 class="mb-4">
+        <span class="block font-headline uppercase text-4xl md:text-5xl text-limber-vibe leading-none">Our</span>
+        <span class="block font-display italic font-medium text-4xl md:text-5xl text-limber-cream leading-none">House rules</span>
+      </h2>
+      <p class="mb-12 max-w-xl font-sans leading-relaxed text-limber-cream/80">No one is in trouble. These are simply the things that help everyone feel good here, and help us protect the space we've all built together. We trust you and appreciate you more than you know.</p>
       <div id="guidelines-masonry" style="columns: 2; column-gap: 1rem;">
         {(() => { return [
           {
