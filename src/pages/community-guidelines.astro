@@ -6,7 +6,7 @@ import PricingHero from '../components/PricingHero.astro';
 const culture = [
   {
     title: 'Come as you are',
-    body: 'Every body belongs here, whatever your age, size, ability, gender identity, sexuality or background. No comments on how anyone looks or moves, and nothing sexual, ever.',
+    body: ['Every body belongs here, whatever your age, size, ability, gender identity, sexuality or background.', 'No comments on how anyone looks or moves. And nothing sexual, ever.'],
   },
   {
     title: 'People first',
@@ -45,7 +45,7 @@ const culture = [
         {culture.map((c) => (
           <div class="bg-limber-cream rounded-2xl p-6 border-2 border-limber-vibe">
             <p class="font-headline uppercase text-sm text-limber-green mb-3">{c.title}</p>
-            <p class="font-sans text-sm text-limber-brown/80 leading-relaxed">{c.body}</p>
+            {[c.body].flat().map((line) => <p class="font-sans text-sm text-limber-brown/80 leading-relaxed mb-3 last:mb-0">{line}</p>)}
           </div>
         ))}
       </div>
