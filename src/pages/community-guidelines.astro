@@ -2,6 +2,29 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CtaSlice from '../components/CtaSlice.astro';
 import PricingHero from '../components/PricingHero.astro';
+
+const culture = [
+  {
+    title: 'Every body belongs',
+    body: 'Limber is for every body, whatever your age, size, ability, gender identity, sexuality, background or experience. No comments on how anyone looks, moves, eats or lives. Judgement stays outside.',
+  },
+  {
+    title: 'Keep it kind, keep it clean',
+    body: 'Comments of a sexual nature about anyone, members or team, are never okay here. Not as a joke, not in the change room, not in the group chat.',
+  },
+  {
+    title: 'No gossip',
+    body: "We don't talk about other members behind their backs. If something or someone is bothering you, email hello@limberco.com.au and we'll handle it with care and in private.",
+  },
+  {
+    title: 'Leave the world at the door',
+    body: "This is your hour to unwind and come back to your body. However you feel about what's happening in the world, please don't bring the arguments or the anger in here, and never take it out on our team or other members.",
+  },
+  {
+    title: 'Zero tolerance for bullying',
+    body: "We don't tolerate bullying, harassment or intimidation of any kind, towards members or our team. If it happens, we'll step in, and we may ask you not to come back.",
+  },
+];
 ---
 
 <BaseLayout
@@ -22,6 +45,29 @@ import PricingHero from '../components/PricingHero.astro';
       <span class="font-display italic font-medium text-5xl md:text-6xl lg:text-7xl text-limber-cream">House rules</span>
     </h1>
   </PricingHero>
+
+  <!-- ── OUR CULTURE ── -->
+  <section id="our-culture" class="bg-limber-brown py-20 lg:py-28 border-b-2 border-limber-vibe">
+    <div class="px-4 sm:px-6 lg:px-8">
+      <h2 class="mb-4">
+        <span class="block font-headline uppercase text-4xl md:text-5xl text-limber-vibe leading-none">Our</span>
+        <span class="block font-display italic font-medium text-4xl md:text-5xl text-limber-cream leading-none">Culture</span>
+      </h2>
+      <p class="mb-12 max-w-xl font-sans leading-relaxed text-limber-cream/80">Limber is a space to switch off, move and feel good. Keeping it that way is on all of us. These are the non-negotiables.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {culture.map((c) => (
+          <div class="bg-limber-cream rounded-2xl p-6 border-2 border-limber-vibe">
+            <p class="font-headline uppercase text-sm text-limber-green mb-3">{c.title}</p>
+            <p class="font-sans text-sm text-limber-brown/80 leading-relaxed">{c.body}</p>
+          </div>
+        ))}
+        <a href="mailto:hello@limberco.com.au" class="bg-limber-vibe rounded-2xl p-6 border-2 border-limber-green flex flex-col justify-between hover:bg-limber-bright transition-colors">
+          <p class="font-sans text-sm text-limber-green/80 mb-3">Something not sitting right? Tell us, not the change room. We'll handle it privately. hello@limberco.com.au</p>
+          <span class="font-headline uppercase text-sm text-limber-green">Email us →</span>
+        </a>
+      </div>
+    </div>
+  </section>
 
   <!-- ── CONTENT ── -->
   <section class="bg-limber-green py-20 lg:py-28">
@@ -63,10 +109,6 @@ import PricingHero from '../components/PricingHero.astro';
           {
             title: 'Studio facilities',
             body: 'Secure storage for your belongings. Gender-neutral bathroom and change rooms. Drinking water provided.',
-          },
-          {
-            title: 'Our community',
-            body: 'Limber is an inclusive space for every body, regardless of age, size, ability, gender identity, sexuality, background or experience level. This is a space built on kindness. Let\'s keep it that way.',
           },
           {
             title: 'Age policy',
