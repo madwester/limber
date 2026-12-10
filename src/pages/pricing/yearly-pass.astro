@@ -1,0 +1,205 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaSlice from '../../components/CtaSlice.astro';
+
+// Yearly Pass 2027. Copy from Georgia's revised doc (Lily, 10 Dec 2026).
+// Sales close end of 3 Jan 2027 (Sydney time). From then the buy buttons hide and
+// the "sales closed" notes show (see script at the bottom). Unpublish or update for 2028.
+const BUY = 'https://momence.com/m/604905';
+const GIFT = 'https://momence.com/m/604905?g=gift';
+const SALES_CLOSE = '2027-01-04T00:00:00+11:00';
+
+const included = [
+  '10 classes a month from January to December 2027',
+  '$22 a class',
+  'Credits refresh on the 1st of every month',
+  'Limber socks and a welcome bag',
+];
+
+const details = [
+  { n: '01', title: 'On sale 9 December to 3 January', body: 'Grab yours before the year kicks off. Once sales close, that\'s it until next year.' },
+  { n: '02', title: 'Starts 4 January 2027', body: 'Your pass runs from 4 January 2027 and ends 31 December 2027.' },
+  { n: '03', title: 'Credits refresh monthly', body: 'Ten fresh credits land on the 1st of every month.' },
+  { n: '04', title: 'Use them or lose them', body: 'Unused credits don\'t carry over to the next month.' },
+  { n: '05', title: 'No extensions or transfers', body: 'The pass is yours for 2027. Full terms and conditions are in the app.' },
+];
+
+const faqs = [
+  { q: 'When does my Yearly Pass start?', a: 'It starts on 4 January 2027 and ends on 31 December 2027, no matter when you buy it during the sale.' },
+  { q: 'How long is it on sale?', a: 'From 9 December 2026 to 3 January 2027.' },
+  { q: 'Do unused credits roll over?', a: 'No. You get 10 credits on the 1st of every month and any you don\'t use don\'t carry over to the next month.' },
+  { q: 'Can I extend or transfer my pass?', a: 'No, there are no extensions or transfers. Full terms and conditions are in the Limber app.' },
+  { q: 'Can I buy one as a gift?', a: 'Yes. Use the gift option and we\'ll take care of the rest.' },
+];
+---
+
+<BaseLayout
+  title="Yearly Pass 2027"
+  description="The Limber Yearly Pass. 10 classes a month for all of 2027. $2,640, which works out at $22 a class. On sale until 3 January."
+  hideBanner={true}
+  schema={{
+    '@context': 'https://schema.org',
+    '@type': 'Offer',
+    name: 'The Limber Yearly Pass 2027',
+    description: '10 classes a month for all of 2027 at Limber in Thirroul, NSW. Works out at $22 a class.',
+    price: '2640',
+    priceCurrency: 'AUD',
+    availabilityStarts: '2026-12-09',
+    availabilityEnds: '2027-01-03',
+    availability: 'https://schema.org/LimitedAvailability',
+    url: 'https://limberco.com.au/pricing/yearly-pass',
+    seller: { '@type': 'Organization', name: 'Limber', url: 'https://limberco.com.au' },
+  }}
+>
+
+  <!-- ── HERO ── -->
+  <section class="bg-limber-green border-b-2 border-limber-vibe">
+    <div class="h-[520px] lg:h-[640px] overflow-hidden border-b-2 border-limber-vibe">
+      <img
+        src="/images/Limber_April26_170.jpg"
+        alt="Limber members moving together outdoors"
+        class="w-full h-full object-cover object-[center_45%]"
+      />
+    </div>
+    <div class="px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
+      <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-end">
+        <!-- Left: heading + CTAs -->
+        <div>
+          <h1 class="mb-8">
+            <span class="font-display italic font-medium text-5xl md:text-6xl lg:text-7xl text-limber-cream block leading-none mb-2">Here for a good time</span>
+            <span class="font-headline uppercase text-5xl md:text-6xl lg:text-7xl text-limber-vibe block leading-none">And a long time</span>
+          </h1>
+          <div class="space-y-4 mb-8 max-w-md">
+            <p class="font-display italic text-xl text-limber-cream leading-snug">The Limber Yearly Pass. 10 classes a month for all of 2027. $2,640.</p>
+            <p class="font-sans text-limber-cream leading-relaxed">Good habits die hard. This is how you start one that sticks.</p>
+          </div>
+          <div data-yp-buy class="flex flex-wrap justify-start gap-3">
+            <a href={BUY} target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-8 py-4 font-headline text-sm text-limber-green bg-limber-vibe hover:bg-limber-bright border-2 border-limber-vibe rounded-full transition-colors">
+              <span class="relative top-[2px]">Get yours for $2,640</span>
+            </a>
+            <a href={GIFT} target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-8 py-4 font-headline text-sm text-limber-vibe hover:text-limber-green hover:bg-limber-vibe border-2 border-limber-vibe rounded-full transition-colors">
+              <span class="relative top-[2px]">Gift one</span>
+            </a>
+          </div>
+          <div data-yp-closed hidden class="max-w-md">
+            <p class="font-sans text-limber-cream leading-relaxed mb-6">Sales for the 2027 Yearly Pass have closed. Still keen to make it a regular thing? Find a membership that fits.</p>
+            <a href="/pricing/memberships" class="inline-flex items-center px-8 py-4 font-headline text-sm text-limber-green bg-limber-vibe hover:bg-limber-bright border-2 border-limber-vibe rounded-full transition-colors">
+              <span class="relative top-[2px]">See memberships</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: what's included card -->
+        <div class="mt-8 lg:mt-0">
+          <div class="bg-limber-cream rounded-2xl border-2 border-limber-green p-8">
+            <p class="font-headline text-xs text-limber-brown mb-6">What's included</p>
+            <ul class="space-y-3">
+              {included.map((spec) => (
+                <li class="flex items-center gap-3 border-b border-limber-green/10 pb-3 last:border-0 last:pb-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-limber-brown flex-shrink-0"></span>
+                  <p class="font-display not-italic text-lg text-limber-brown">{spec}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── WHY ── -->
+  <section class="bg-limber-cream py-20 lg:py-28 border-b-2 border-limber-green">
+    <div class="px-4 sm:px-6 lg:px-8 lg:grid lg:grid-cols-2 lg:gap-16">
+      <h2 class="mb-8 lg:mb-0">
+        <span class="font-headline uppercase text-4xl md:text-5xl lg:text-6xl text-limber-green block leading-none -mb-1">good habits</span>
+        <span class="font-display italic font-medium text-5xl md:text-6xl lg:text-7xl text-limber-brown block leading-none">Die hard</span>
+      </h2>
+      <div class="space-y-5 max-w-xl">
+        <p class="font-display italic text-xl text-limber-brown leading-snug">If you already know 2027 is the year you keep moving, lock it in now. You get ten classes every month for the whole year. It works out at $22 a class.</p>
+        <p class="font-sans text-limber-brown/80 leading-relaxed">Mix it up however you like. Mat on Monday, strength on Thursday, barre when the mood strikes. Lock in your regular spots and the hard part's done.</p>
+        <p class="font-sans text-limber-brown/80 leading-relaxed">It feels good from your first class. It does good when you're still here in October. That's when you notice the difference. Stronger, steadier and better at the things that felt hard in January.</p>
+        <p class="font-sans text-limber-brown/80 leading-relaxed">It's for people who would rather keep a routine than keep restarting one.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── THE DETAILS ── -->
+  <section id="details" class="bg-limber-green py-20 lg:py-28 border-b-2 border-limber-vibe">
+    <div class="px-4 sm:px-6 lg:px-8">
+
+      <h2 class="mb-8 lg:mb-16">
+        <span class="flex items-baseline gap-[0.2em] leading-none -mb-1">
+          <span class="font-headline uppercase text-4xl md:text-5xl lg:text-6xl text-limber-vibe">THE</span>
+          <span class="font-display italic font-medium text-5xl md:text-6xl lg:text-7xl text-limber-cream">Details</span>
+        </span>
+      </h2>
+
+      <!-- Horizontal scroll on mobile, 5-col grid on desktop -->
+      <div class="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 -mx-4 sm:-mx-6 lg:mx-0 pl-4 sm:pl-6 lg:pl-0 [scroll-padding-left:1rem] sm:[scroll-padding-left:1.5rem] lg:grid lg:grid-cols-5 lg:overflow-visible lg:pb-0" style="scrollbar-width: none;">
+        {details.map((step) => (
+          <div class="snap-start flex-shrink-0 w-[80vw] sm:w-[45vw] lg:w-auto flex flex-col bg-limber-cream border-2 border-limber-green rounded-2xl p-6 last:mr-4 sm:last:mr-6">
+            <span class="font-headline text-xs text-limber-tericotta mb-6">{step.n}</span>
+            <p class="font-headline text-base text-limber-green leading-snug mb-3 flex-1">{step.title}</p>
+            <p class="font-sans text-base text-limber-brown/60 leading-relaxed">{step.body}</p>
+          </div>
+        ))}
+      </div>
+
+      <div data-yp-buy class="mt-10 flex flex-wrap justify-start gap-3">
+        <a href={BUY} target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-8 py-4 font-headline text-sm text-limber-green bg-limber-vibe hover:bg-limber-bright border-2 border-limber-vibe rounded-full transition-colors">
+          <span class="relative top-[2px]">Lock in 2027</span>
+        </a>
+        <a href={GIFT} target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-8 py-4 font-headline text-sm text-limber-vibe hover:text-limber-green hover:bg-limber-vibe border-2 border-limber-vibe rounded-full transition-colors">
+          <span class="relative top-[2px]">Gift one</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── FAQs ── -->
+  <section class="bg-limber-cream pt-20 lg:pt-28 pb-8 lg:pb-10">
+    <div class="px-4 sm:px-6 lg:px-8">
+
+      <h2 class="mb-12">
+        <span class="font-headline uppercase text-4xl md:text-5xl lg:text-6xl text-limber-green block leading-none -mb-1">frequently</span>
+        <span class="font-display italic font-medium text-5xl md:text-6xl lg:text-7xl text-limber-brown block leading-none">Asked questions</span>
+      </h2>
+
+      <div class="max-w-2xl space-y-0">
+        {faqs.map((item) => (
+          <div class="py-6 border-b border-limber-green/20 last:border-0">
+            <p class="font-headline text-sm text-limber-green mb-2">{item.q}</p>
+            <p class="font-sans text-base text-limber-brown/80 leading-relaxed">{item.a}</p>
+          </div>
+        ))}
+      </div>
+
+    </div>
+  </section>
+
+  <div data-yp-buy>
+    <CtaSlice
+      headingLine1="lock in"
+      headingLine2="Your 2027"
+      sectionBg="bg-limber-cream"
+      showBorder={false}
+      body="Ten classes a month, every month, for the whole year. On sale until 3 January."
+      image="/images/Limber_April26_168.jpg"
+      imagePosition="object-[center_30%]"
+      imageAlt="Limber member mid-jump"
+      buttons={[
+        { label: 'Get yours', href: BUY, target: '_blank' },
+        { label: 'Gift one', href: GIFT, variant: 'outline', target: '_blank' },
+      ]}
+    />
+  </div>
+
+</BaseLayout>
+
+<script define:vars={{ SALES_CLOSE }}>
+  if (new Date() >= new Date(SALES_CLOSE)) {
+    document.querySelectorAll('[data-yp-buy]').forEach((el) => el.remove());
+    document.querySelectorAll('[data-yp-closed]').forEach((el) => el.removeAttribute('hidden'));
+  }
+</script>

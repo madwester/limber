@@ -14,6 +14,8 @@
     { "source": "/privates-1", "destination": "/classes/privates", "permanent": true },
     { "source": "/limberway", "destination": "/pricing/trial", "permanent": true },
     { "source": "/memberships", "destination": "/pricing/memberships", "permanent": true },
+    { "source": "/yearlypass", "destination": "/pricing/yearly-pass", "permanent": false },
+    { "source": "/yearly-pass", "destination": "/pricing/yearly-pass", "permanent": false },
     { "source": "/packs", "destination": "/pricing/packs-and-gift-cards", "permanent": true },
     { "source": "/giftcards", "destination": "/pricing/packs-and-gift-cards", "permanent": true },
     { "source": "/about-1", "destination": "/about/our-vibe", "permanent": true },

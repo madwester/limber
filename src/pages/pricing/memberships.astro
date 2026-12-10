@@ -197,6 +197,15 @@ const perks = [
         <p class="font-sans text-sm leading-relaxed text-limber-cream/90">We get it, the silly season is full of trips, family and long lunches. Join any membership between Monday 23 November and 28 February and there's no 12 week minimum commitment. Pause whenever you need to over summer, then move with us when life allows.</p>
       </div>
 
+      <!-- Yearly Pass 2027 (on sale 9 Dec 2026 to 3 Jan 2027). Hides itself from 4 Jan 2027; remove after the sale. -->
+      <a href="/pricing/yearly-pass" data-seasonal-until="2027-01-04T00:00:00+11:00" class="group mb-12 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-2xl border-2 border-limber-vibe bg-limber-cream p-7 lg:p-9 max-w-3xl hover:bg-limber-vibe transition-colors">
+        <div>
+          <p class="font-headline uppercase text-xs text-limber-tericotta mb-3">Yearly Pass 2027 · On sale until 3 Jan</p>
+          <p class="font-display italic font-medium text-3xl md:text-4xl text-limber-green leading-tight">10 classes a month for all of 2027. $22 a class.</p>
+        </div>
+        <span class="font-headline text-sm text-limber-green whitespace-nowrap">See the pass →</span>
+      </a>
+
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {memberships.map((m) => (
           <div class:list={['rounded-2xl border-2 p-7 flex flex-col relative', m.bg, (m as any).popular ? 'border-limber-bright' : 'border-limber-brown']}>
