@@ -54,12 +54,28 @@ const faqs = [
 
   <!-- ── HERO ── -->
   <section class="bg-limber-green border-b-2 border-limber-vibe">
-    <div class="h-[520px] lg:h-[640px] overflow-hidden border-b-2 border-limber-vibe">
+    <div class="relative h-[520px] lg:h-[640px] overflow-hidden border-b-2 border-limber-vibe">
       <img
         src="/images/Limber_April26_170.jpg"
         alt="Limber members moving together outdoors"
         class="w-full h-full object-cover object-[center_45%]"
       />
+      <!-- Headline over the photo: says what the page is straight away -->
+      <div class="absolute inset-0 bg-gradient-to-t from-limber-brown/85 via-limber-brown/35 to-transparent"></div>
+      <div class="absolute inset-x-0 bottom-0 px-4 sm:px-6 lg:px-8 pb-8 lg:pb-12">
+        <p class="inline-block font-headline uppercase text-xs text-limber-brown bg-limber-vibe px-3 py-1 rounded-full mb-4">
+          <span data-yp-buy>On sale now until 3 January</span>
+          <span data-yp-closed hidden>Sales have closed</span>
+        </p>
+        <p class="leading-none mb-4">
+          <span class="font-headline uppercase text-5xl md:text-7xl lg:text-8xl text-limber-cream block leading-none">The Yearly Pass</span>
+          <span class="font-display italic font-medium text-5xl md:text-7xl lg:text-8xl text-limber-vibe block leading-none -mt-1 md:-mt-4 lg:-mt-7">2027</span>
+        </p>
+        <p class="font-sans text-lg md:text-xl text-limber-cream max-w-xl leading-snug mb-6">10 classes a month for the whole year. $2,640, or $22 a class.</p>
+        <a data-yp-buy href={BUY} target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-8 py-4 font-headline text-sm text-limber-green bg-limber-vibe hover:bg-limber-bright border-2 border-limber-vibe rounded-full transition-colors">
+          <span class="relative top-[2px]">Lock in your year</span>
+        </a>
+      </div>
     </div>
     <div class="px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
       <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-end">
